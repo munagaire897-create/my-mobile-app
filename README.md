@@ -65,8 +65,8 @@ turns into an empty list. Ingredients arrive as 20 separate
 - [`http`](https://pub.dev/packages/http) — API requests.
 - [`shared_preferences`](https://pub.dev/packages/shared_preferences) —
   saving favorite meals on the device.
-- [`material_ui`](https://pub.dev/packages/material_ui) — Material
-  widgets on current Flutter versions.
+- Flutter's built-in Material widgets (`package:flutter/material.dart`) —
+  used directly, so no extra UI package is needed.
 - [`cupertino_icons`](https://pub.dev/packages/cupertino_icons) — iOS
   style icons.
 

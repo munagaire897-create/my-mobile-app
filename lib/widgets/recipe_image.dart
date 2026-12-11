@@ -1,4 +1,5 @@
-import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 
 /// Network image with a friendly placeholder while loading and an icon
 /// fallback if the image cannot be loaded, so broken image URLs never
