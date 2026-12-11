@@ -78,7 +78,7 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
         isDark: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
         onAboutTap: () {},
-        onCategoryTap: (category) {},
+        onMealTap: (meal) {},
       ),
     );
   }

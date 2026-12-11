@@ -1,24 +1,26 @@
 import 'package:flutter/material.dart';
 
 import '../models/category.dart';
+import '../models/meal.dart';
 import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/state_views.dart';
+import 'meal_list_screen.dart';
 
 /// Home tab: a grid of all meal categories from TheMealDB.
-/// Tapping a category opens its meal list (handled by [onCategoryTap]).
+/// Tapping a category opens its meal list.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.api,
-    required this.onCategoryTap,
+    required this.onMealTap,
     required this.onToggleTheme,
     required this.isDark,
     required this.onAboutTap,
   });
 
   final ApiService api;
-  final void Function(Category category) onCategoryTap;
+  final void Function(Meal meal) onMealTap;
   final VoidCallback onToggleTheme;
   final bool isDark;
   final VoidCallback onAboutTap;
@@ -108,7 +110,17 @@ class _HomeScreenState extends State<HomeScreen> {
           final category = _categories[index];
           return CategoryCard(
             category: category,
-            onTap: () => widget.onCategoryTap(category),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => MealListScreen(
+                    api: widget.api,
+                    category: category,
+                    onMealTap: widget.onMealTap,
+                  ),
+                ),
+              );
+            },
           );
         },
       ),
