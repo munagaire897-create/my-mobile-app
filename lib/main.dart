@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'screens/about_screen.dart';
+import 'screens/favorites_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/search_screen.dart';
 import 'services/api_service.dart';
 import 'state/favorites_provider.dart';
 
@@ -82,12 +85,78 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       themeMode: _themeMode,
-      home: HomeScreen(
+      home: _MainShell(
         api: _api,
+        favorites: _favorites,
         isDark: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
-        onAboutTap: () {},
-        favorites: _favorites,
+      ),
+    );
+  }
+}
+
+/// Bottom-navigation shell with the three main tabs.
+/// IndexedStack keeps each tab's state (for example search text)
+/// when switching between tabs.
+class _MainShell extends StatefulWidget {
+  const _MainShell({
+    required this.api,
+    required this.favorites,
+    required this.isDark,
+    required this.onToggleTheme,
+  });
+
+  final ApiService api;
+  final FavoritesProvider favorites;
+  final bool isDark;
+  final VoidCallback onToggleTheme;
+
+  @override
+  State<_MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<_MainShell> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      HomeScreen(
+        api: widget.api,
+        favorites: widget.favorites,
+        isDark: widget.isDark,
+        onToggleTheme: widget.onToggleTheme,
+        onAboutTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const AboutScreen()),
+          );
+        },
+      ),
+      SearchScreen(api: widget.api, favorites: widget.favorites),
+      FavoritesScreen(api: widget.api, favorites: widget.favorites),
+    ];
+    return Scaffold(
+      body: IndexedStack(index: _index, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (index) => setState(() => _index = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search_outlined),
+            selectedIcon: Icon(Icons.search),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Favorites',
+          ),
+        ],
       ),
     );
   }
