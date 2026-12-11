@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'models/meal.dart';
 import 'screens/home_screen.dart';
 import 'services/api_service.dart';
 
@@ -21,6 +22,17 @@ class RecipeExplorerApp extends StatefulWidget {
 
 class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  final Set<String> _favoriteIds = {};
+
+  bool _isFavorite(String mealId) => _favoriteIds.contains(mealId);
+
+  Future<void> _toggleFavorite(Meal meal) async {
+    setState(() {
+      if (!_favoriteIds.remove(meal.id)) {
+        _favoriteIds.add(meal.id);
+      }
+    });
+  }
 
   void _toggleTheme() {
     setState(() {
@@ -78,7 +90,8 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
         isDark: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
         onAboutTap: () {},
-        onMealTap: (meal) {},
+        isFavorite: _isFavorite,
+        onToggleFavorite: _toggleFavorite,
       ),
     );
   }

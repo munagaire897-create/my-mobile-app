@@ -5,20 +5,23 @@ import '../models/meal.dart';
 import '../services/api_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
+import 'meal_detail_screen.dart';
 
 /// Shows the meals inside one category. Tapping a meal opens its
-/// detail screen through [onMealTap].
+/// detail screen.
 class MealListScreen extends StatefulWidget {
   const MealListScreen({
     super.key,
     required this.api,
     required this.category,
-    required this.onMealTap,
+    required this.isFavorite,
+    required this.onToggleFavorite,
   });
 
   final ApiService api;
   final Category category;
-  final void Function(Meal meal) onMealTap;
+  final bool Function(String mealId) isFavorite;
+  final Future<void> Function(Meal meal) onToggleFavorite;
 
   @override
   State<MealListScreen> createState() => _MealListScreenState();
@@ -83,7 +86,21 @@ class _MealListScreenState extends State<MealListScreen> {
         itemCount: _meals.length,
         itemBuilder: (context, index) {
           final meal = _meals[index];
-          return MealCard(meal: meal, onTap: () => widget.onMealTap(meal));
+          return MealCard(
+            meal: meal,
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => MealDetailScreen(
+                    api: widget.api,
+                    meal: meal,
+                    isFavorite: widget.isFavorite,
+                    onToggleFavorite: widget.onToggleFavorite,
+                  ),
+                ),
+              );
+            },
+          );
         },
       ),
     );

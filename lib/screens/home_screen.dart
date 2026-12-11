@@ -13,14 +13,16 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.api,
-    required this.onMealTap,
+    required this.isFavorite,
+    required this.onToggleFavorite,
     required this.onToggleTheme,
     required this.isDark,
     required this.onAboutTap,
   });
 
   final ApiService api;
-  final void Function(Meal meal) onMealTap;
+  final bool Function(String mealId) isFavorite;
+  final Future<void> Function(Meal meal) onToggleFavorite;
   final VoidCallback onToggleTheme;
   final bool isDark;
   final VoidCallback onAboutTap;
@@ -116,7 +118,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (_) => MealListScreen(
                     api: widget.api,
                     category: category,
-                    onMealTap: widget.onMealTap,
+                    isFavorite: widget.isFavorite,
+                    onToggleFavorite: widget.onToggleFavorite,
                   ),
                 ),
               );
