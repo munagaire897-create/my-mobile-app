@@ -6,6 +6,7 @@ import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/state_views.dart';
 import 'meal_list_screen.dart';
+import 'search_screen.dart';
 
 /// Home tab: a grid of all meal categories from TheMealDB.
 /// Tapping a category opens its meal list.
@@ -69,6 +70,21 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text("Muna's Recipe Explorer"),
         actions: [
+          IconButton(
+            tooltip: 'Search recipes',
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => SearchScreen(
+                    api: widget.api,
+                    isFavorite: widget.isFavorite,
+                    onToggleFavorite: widget.onToggleFavorite,
+                  ),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Toggle dark mode',
             icon: Icon(widget.isDark
