@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
+import 'services/api_service.dart';
+
 /// Entry point of the Recipe Explorer app.
 void main() {
   runApp(const RecipeExplorerApp());
@@ -70,20 +73,12 @@ class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       themeMode: _themeMode,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text("Muna's Recipe Explorer"),
-          actions: [
-            IconButton(
-              tooltip: 'Toggle dark mode',
-              icon: Icon(_themeMode == ThemeMode.light
-                  ? Icons.dark_mode_outlined
-                  : Icons.light_mode_outlined),
-              onPressed: _toggleTheme,
-            ),
-          ],
-        ),
-        body: const Center(child: Text('Browse recipes by category')),
+      home: HomeScreen(
+        api: ApiService(),
+        isDark: _themeMode == ThemeMode.dark,
+        onToggleTheme: _toggleTheme,
+        onAboutTap: () {},
+        onCategoryTap: (category) {},
       ),
     );
   }
