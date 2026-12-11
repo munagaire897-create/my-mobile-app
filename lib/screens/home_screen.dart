@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
-import '../models/meal.dart';
 import '../services/api_service.dart';
 import '../state/favorites_provider.dart';
 import '../widgets/category_card.dart';

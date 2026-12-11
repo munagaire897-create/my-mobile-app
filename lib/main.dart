@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'screens/about_screen.dart';
 import 'screens/favorites_screen.dart';
@@ -17,7 +17,11 @@ void main() {
 /// The seed colour gives the app its own warm, food-friendly identity
 /// instead of the default Flutter look.
 class RecipeExplorerApp extends StatefulWidget {
-  const RecipeExplorerApp({super.key});
+  const RecipeExplorerApp({super.key, this.api, this.favorites});
+
+  /// Optional overrides, used by widget tests with a fake API.
+  final ApiService? api;
+  final FavoritesProvider? favorites;
 
   @override
   State<RecipeExplorerApp> createState() => _RecipeExplorerAppState();
@@ -25,8 +29,9 @@ class RecipeExplorerApp extends StatefulWidget {
 
 class _RecipeExplorerAppState extends State<RecipeExplorerApp> {
   ThemeMode _themeMode = ThemeMode.light;
-  final ApiService _api = ApiService();
-  final FavoritesProvider _favorites = FavoritesProvider();
+  late final ApiService _api = widget.api ?? ApiService();
+  late final FavoritesProvider _favorites =
+      widget.favorites ?? FavoritesProvider();
 
   @override
   void initState() {

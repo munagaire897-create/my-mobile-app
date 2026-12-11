@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// About screen required by the project personalization rules:
 /// student name, student ID, and app information.
