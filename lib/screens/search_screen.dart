@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/api_service.dart';
+import '../state/favorites_provider.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
 import 'meal_detail_screen.dart';
@@ -13,13 +14,11 @@ class SearchScreen extends StatefulWidget {
   const SearchScreen({
     super.key,
     required this.api,
-    required this.isFavorite,
-    required this.onToggleFavorite,
+    required this.favorites,
   });
 
   final ApiService api;
-  final bool Function(String mealId) isFavorite;
-  final Future<void> Function(Meal meal) onToggleFavorite;
+  final FavoritesProvider favorites;
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -137,8 +136,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 builder: (_) => MealDetailScreen(
                   api: widget.api,
                   meal: meal,
-                  isFavorite: widget.isFavorite,
-                  onToggleFavorite: widget.onToggleFavorite,
+                  favorites: widget.favorites,
                 ),
               ),
             );

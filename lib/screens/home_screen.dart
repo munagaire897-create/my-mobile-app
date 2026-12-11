@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../models/meal.dart';
 import '../services/api_service.dart';
+import '../state/favorites_provider.dart';
 import '../widgets/category_card.dart';
 import '../widgets/state_views.dart';
 import 'meal_list_screen.dart';
+import 'favorites_screen.dart';
 import 'search_screen.dart';
 
 /// Home tab: a grid of all meal categories from TheMealDB.
@@ -14,16 +16,14 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.api,
-    required this.isFavorite,
-    required this.onToggleFavorite,
+    required this.favorites,
     required this.onToggleTheme,
     required this.isDark,
     required this.onAboutTap,
   });
 
   final ApiService api;
-  final bool Function(String mealId) isFavorite;
-  final Future<void> Function(Meal meal) onToggleFavorite;
+  final FavoritesProvider favorites;
   final VoidCallback onToggleTheme;
   final bool isDark;
   final VoidCallback onAboutTap;
@@ -71,6 +71,20 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text("Muna's Recipe Explorer"),
         actions: [
           IconButton(
+            tooltip: 'My favorites',
+            icon: const Icon(Icons.favorite_border),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => FavoritesScreen(
+                    api: widget.api,
+                    favorites: widget.favorites,
+                  ),
+                ),
+              );
+            },
+          ),
+          IconButton(
             tooltip: 'Search recipes',
             icon: const Icon(Icons.search),
             onPressed: () {
@@ -78,8 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 MaterialPageRoute(
                   builder: (_) => SearchScreen(
                     api: widget.api,
-                    isFavorite: widget.isFavorite,
-                    onToggleFavorite: widget.onToggleFavorite,
+                    favorites: widget.favorites,
                   ),
                 ),
               );
@@ -134,8 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   builder: (_) => MealListScreen(
                     api: widget.api,
                     category: category,
-                    isFavorite: widget.isFavorite,
-                    onToggleFavorite: widget.onToggleFavorite,
+                    favorites: widget.favorites,
                   ),
                 ),
               );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/api_service.dart';
+import '../state/favorites_provider.dart';
 import '../widgets/recipe_image.dart';
 import '../widgets/state_views.dart';
 
@@ -16,14 +17,12 @@ class MealDetailScreen extends StatefulWidget {
     super.key,
     required this.api,
     required this.meal,
-    required this.isFavorite,
-    required this.onToggleFavorite,
+    required this.favorites,
   });
 
   final ApiService api;
   final Meal meal;
-  final bool Function(String mealId) isFavorite;
-  final Future<void> Function(Meal meal) onToggleFavorite;
+  final FavoritesProvider favorites;
 
   @override
   State<MealDetailScreen> createState() => _MealDetailScreenState();
@@ -71,10 +70,10 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   Future<void> _toggleFavorite() async {
     final meal = _meal;
     if (meal == null) return;
-    await widget.onToggleFavorite(meal);
+    await widget.favorites.toggleFavorite(meal);
     if (!mounted) return;
     setState(() {}); // refresh the heart icon
-    final saved = widget.isFavorite(meal.id);
+    final saved = widget.favorites.isFavorite(meal.id);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(saved
@@ -88,7 +87,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final meal = _meal;
-    final favorite = meal != null && widget.isFavorite(meal.id);
+    final favorite = meal != null && widget.favorites.isFavorite(meal.id);
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.meal.name,
@@ -112,7 +111,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     if (_loading) return const LoadingView(message: 'Loading recipe...');
     if (_error != null) return ErrorView(message: _error!, onRetry: _load);
     final meal = _meal!;
-    final favorite = widget.isFavorite(meal.id);
+    final favorite = widget.favorites.isFavorite(meal.id);
     return ListView(
       children: [
         SizedBox(

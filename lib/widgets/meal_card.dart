@@ -6,10 +6,12 @@ import 'recipe_image.dart';
 /// One row in a meal list: thumbnail, name, and optional subtitle
 /// (category / area) when those details are known.
 class MealCard extends StatelessWidget {
-  const MealCard({super.key, required this.meal, required this.onTap});
+  const MealCard(
+      {super.key, required this.meal, required this.onTap, this.trailing});
 
   final Meal meal;
   final VoidCallback onTap;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class MealCard extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: subtitle.isEmpty ? null : Text(subtitle),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: trailing ?? const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
     );
