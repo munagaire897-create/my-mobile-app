@@ -95,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Muna's Recipe Explorer"),
+        title: const Text("Recipe Explorer"),
         actions: [
           IconButton(
             tooltip: 'Toggle dark mode',
