@@ -118,10 +118,32 @@ class _SearchScreenState extends State<SearchScreen> {
       );
     }
     if (_results.isEmpty) {
-      return EmptyView(
-        icon: Icons.search_off,
-        title: 'No meals found',
-        message: 'Nothing matched "$_lastQuery". Try another name.',
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.search_off,
+                size: 56,
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
+            const SizedBox(height: 16),
+            const Text('No meals match',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            RichText(
+              text: TextSpan(
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface),
+                children: [
+                  const TextSpan(text: 'No meals match "'),
+                  TextSpan(
+                      text: _lastQuery,
+                      style: const TextStyle(color: Colors.red)),
+                  const TextSpan(text: '"'),
+                ],
+              ),
+            ),
+          ],
+        ),
       );
     }
     return ListView.builder(
