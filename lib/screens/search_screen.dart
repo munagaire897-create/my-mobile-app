@@ -134,10 +134,10 @@ class _SearchScreenState extends State<SearchScreen> {
                 style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurface),
                 children: [
-                  const TextSpan(text: 'No meals match "'),
+                  const TextSpan(text: 'No meals match is found like '),
                   TextSpan(
                       text: _lastQuery,
-                      style: const TextStyle(color: Colors.red)),
+                      style: const TextStyle(color: Color.fromARGB(255, 244, 54, 152))),
                   const TextSpan(text: '"'),
                 ],
               ),
